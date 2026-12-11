@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 </style></head><body>
 <header><div class="wrap"><div class="brand"><small>An independent literary community</small><a href="#home">The Reading Room</a></div><nav id="nav"></nav></div></header>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap">© The Reading Room · Essays, ideas and the books behind them<br><a href="#about">About</a><a href="#contact">Contact</a><a href="#guidelines">Guidelines &amp; privacy</a></div></footer>
+<footer><div class="wrap">© The Reading Room · Essays, ideas and the books behind them<br><a href="#about">About</a><a href="#contact">Contact</a><a href="#guidelines">Guidelines &amp; privacy</a><div id="dbg" class="meta" style="margin-top:10px"></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 const OWNER_EMAIL="pardeshisiddhant30@gmail.com"; // the one address that receives the owner role
@@ -106,7 +106,7 @@ const guidelines=()=>`<div class="art"><div class="kick">Community</div><h1>Guid
 const PAGES={home,articles:()=>list(),philosophy:()=>list("Philosophy"),neuroscience:()=>list("Neuroscience"),literature:()=>list("Literature"),science:()=>list("Science"),library,community,about,contact,guidelines,signin,signup,admin};
 function route(){const h=location.hash.slice(1)||"home";const f=h.startsWith("article-")?()=>article(h.slice(8)):(PAGES[h]||home);
 const u=me();$("#app").innerHTML=(S.err?'<div class="msg">Database error: '+esc(S.err)+"</div>":"")+f();
-$("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
+$("#dbg").textContent="build 3 · signed in: "+(S.me?"yes":"no")+" · profiles loaded: "+S.users.length+" · role: "+((me()||{}).role||"none");$("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
 function $(s){return document.querySelector(s)}
 const go=(h,n)=>{note=n||"";if(location.hash.slice(1)===h)route();else location.hash=h;};
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
@@ -122,7 +122,7 @@ else return;
 await load();route()});
 document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,v=Object.fromEntries(new FormData(f)),u=me();
 if(k==="up"){const r=await db.auth.signUp({email:v.e.trim(),password:v.p,options:{data:{name:v.n.trim()}}});if(r.error)return go("signup",r.error.message);if(!r.data.session)return go("signin","Account created. Check your email to confirm it, then sign in.");await load();go(owner()?"admin":"home")}
-else if(k==="in"){const r=await db.auth.signInWithPassword({email:v.e.trim(),password:v.p});if(r.error)return go("signin",r.error.message);await load();go(owner()?"admin":"home")}
+else if(k==="in"){const r=await db.auth.signInWithPassword({email:v.e.trim(),password:v.p});if(r.error)return go("signin",r.error.message);await load();if(!me())return go("signin","Signed in, but the site could not read your profile. Profiles loaded: "+S.users.length+". Signed in: "+(S.me?"yes":"no")+".");go(owner()?"admin":"home")}
 else if(k==="com"&&u){await db.from("comments").insert({article_id:+f.dataset.a,body:v.t.trim()});await load();route()}
 else if(k==="rev"&&u){await db.from("reviews").insert({book_id:v.b,rating:+v.s,body:v.t.trim()});await load();route()}
 else if(k==="pub"&&owner()){const row={title:v.t.trim(),category:v.c,excerpt:v.x.trim(),body:v.b.trim()};const r=editId?await db.from("articles").update(row).eq("id",editId):await db.from("articles").insert(row);if(r.error)return go("admin",r.error.message);const was=editId;editId=null;await load();go("admin",was?"Changes saved.":"Article published.")}
