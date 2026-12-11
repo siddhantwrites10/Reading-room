@@ -16,9 +16,9 @@ a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 header{border-bottom:1px solid var(--line)}
 .brand{text-align:center;padding:26px 0 10px}.brand a{font:600 clamp(1.8rem,5vw,2.6rem) "Cormorant Garamond",Georgia,serif;text-decoration:none;letter-spacing:.02em}
 .brand small{display:block;color:var(--mute);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
-nav{display:flex;gap:18px;overflow-x:auto;justify-content:center;padding:10px 0 14px;font-size:.88rem;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:10px 0 14px;font-size:.88rem}
 nav a{text-decoration:none;color:var(--mute);padding-bottom:2px;border-bottom:1px solid transparent}nav a:hover,nav a.on{color:var(--ink);border-color:var(--acc)}
-@media(max-width:760px){nav{justify-content:flex-start}}
+@media(max-width:760px){nav{font-size:.82rem;gap:4px 12px}}
 main{padding:36px 0 60px;min-height:60vh}
 .kick{color:var(--mute);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
 .grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
@@ -40,8 +40,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 </style></head><body>
 <header><div class="wrap"><div class="brand"><small>An independent literary community</small><a href="#home">The Reading Room</a></div><nav id="nav"></nav></div></header>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap">© The Reading Room · Essays, ideas and the books behind them<br><a href="#about">About</a><a href="#contact">Contact</a><a href="#guidelines">Guidelines &amp; privacy</a><div id="dbg" class="meta" style="margin-top:10px"></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<footer><div class="wrap">© The Reading Room · Essays, ideas and the books behind them<br><a href="#about">About</a><a href="#contact">Contact</a><a href="#guidelines">Guidelines &amp; privacy</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
 const OWNER_EMAIL="pardeshisiddhant30@gmail.com"; // the one address that receives the owner role
 const CATS=["Philosophy","Neuroscience","Literature","Science"];
@@ -49,6 +49,7 @@ const ED="The Editor";
 const SEED=[];
 const BOOKS=[["b1","Meditations","Marcus Aurelius","Philosophy"],["b2","The Trouble with Being Born","E. M. Cioran","Philosophy"],["b3","Phantoms in the Brain","V. S. Ramachandran","Neuroscience"],["b4","The God Delusion","Richard Dawkins","Science"],["b5","Crime and Punishment","Fyodor Dostoevsky","Literature"],["b6","The Selfish Gene","Richard Dawkins","Science"]];
 const SB_URL="https://myraaawhcndgpiezamol.supabase.co",SB_KEY="sb_publishable_Q_jVFVX5G7ss6xnZ473HxA_fXpPkVcA";
+if(typeof supabase==="undefined"){document.getElementById("app").innerHTML="<p>The site could not load its database library. Please reload, or try again shortly.</p>";throw new Error("supabase library missing")}
 const db=supabase.createClient(SB_URL,SB_KEY);
 let S={users:[],me:null,arts:[],coms:[],revs:[],lists:{},msgs:[],hid:[]};
 const save=()=>{};
@@ -106,7 +107,7 @@ const guidelines=()=>`<div class="art"><div class="kick">Community</div><h1>Guid
 const PAGES={home,articles:()=>list(),philosophy:()=>list("Philosophy"),neuroscience:()=>list("Neuroscience"),literature:()=>list("Literature"),science:()=>list("Science"),library,community,about,contact,guidelines,signin,signup,admin};
 function route(){const h=location.hash.slice(1)||"home";const f=h.startsWith("article-")?()=>article(h.slice(8)):(PAGES[h]||home);
 const u=me();$("#app").innerHTML=(S.err?'<div class="msg">Database error: '+esc(S.err)+"</div>":"")+f();
-$("#dbg").textContent="build 3 · signed in: "+(S.me?"yes":"no")+" · profiles loaded: "+S.users.length+" · role: "+((me()||{}).role||"none");$("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
+$("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
 function $(s){return document.querySelector(s)}
 const go=(h,n)=>{note=n||"";if(location.hash.slice(1)===h)route();else location.hash=h;};
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
