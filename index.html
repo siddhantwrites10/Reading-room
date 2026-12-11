@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 <header><div class="wrap"><div class="brand"><small>An independent literary community</small><a href="#home">The Reading Room</a></div><nav id="nav"></nav></div></header>
 <main><div class="wrap" id="app"></div></main>
 <footer><div class="wrap">© The Reading Room · Essays, ideas and the books behind them<br><a href="#about">About</a><a href="#contact">Contact</a><a href="#guidelines">Guidelines &amp; privacy</a></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 const OWNER_EMAIL="pardeshisiddhant30@gmail.com"; // the one address that receives the owner role
 const CATS=["Philosophy","Neuroscience","Literature","Science"];
@@ -52,16 +52,17 @@ const SB_URL="https://myraaawhcndgpiezamol.supabase.co",SB_KEY="sb_publishable_Q
 const db=supabase.createClient(SB_URL,SB_KEY);
 let S={users:[],me:null,arts:[],coms:[],revs:[],lists:{},msgs:[],hid:[]};
 const save=()=>{};
-async function load(){try{
+async function load(){S.err="";try{
 const {data:{session}}=await db.auth.getSession();S.me=session?session.user.id:null;
 const [p,a,c,r]=await Promise.all([db.from("profiles").select("*"),db.from("articles").select("*").order("published_at",{ascending:false}),db.from("comments").select("*").order("created_at"),db.from("reviews").select("*").order("created_at",{ascending:false})]);
+S.err=[p,a,c,r].map(x=>x.error&&x.error.message).filter(Boolean)[0]||"";
 S.users=(p.data||[]).map(x=>({email:x.id,name:x.name||"Reader",role:x.role}));
 const nm=id=>(S.users.find(u=>u.email===id)||{name:"Reader"}).name,ow=S.users.find(u=>u.role==="owner");
 S.arts=(a.data||[]).map(x=>({id:String(x.id),t:x.title,c:x.category,x:x.excerpt,b:x.body,d:String(x.published_at).slice(0,10),by:ow?ow.name:"The Editor"}));
 S.coms=(c.data||[]).map(x=>({id:x.id,a:String(x.article_id),n:nm(x.user_id),u:x.user_id,t:x.body,d:x.created_at}));
 S.revs=(r.data||[]).map(x=>({id:x.id,b:x.book_id,s:x.rating,n:nm(x.user_id),u:x.user_id,t:x.body,d:x.created_at}));
 S.lists={};if(S.me){const l=await db.from("reading_list").select("book_id");S.lists[S.me]=(l.data||[]).map(x=>x.book_id)}
-}catch(e){console.error(e)}}
+}catch(e){S.err=String(e)}}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const me=()=>S.users.find(u=>u.email===S.me);
 const owner=()=>{const u=me();return !!u&&u.role==="owner"};
@@ -104,7 +105,7 @@ const E=S.arts.find(x=>x.id===editId);return`<div class="kick">Owner dashboard</
 const guidelines=()=>`<div class="art"><div class="kick">Community</div><h1>Guidelines &amp; privacy</h1><p><b>Be generous.</b> Disagree with ideas, not people. Comments and reviews that harass, spam or deceive may be removed by the editor.</p><p><b>Original work.</b> Editorial articles are published by the editor. Reviews should be in your own words.</p><p><b>Your data.</b> We keep only what accounts need: a display name, an email address and what you write here. We do not sell it. To have your account and contributions removed, use the <a href="#contact">contact page</a>.</p></div>`;
 const PAGES={home,articles:()=>list(),philosophy:()=>list("Philosophy"),neuroscience:()=>list("Neuroscience"),literature:()=>list("Literature"),science:()=>list("Science"),library,community,about,contact,guidelines,signin,signup,admin};
 function route(){const h=location.hash.slice(1)||"home";const f=h.startsWith("article-")?()=>article(h.slice(8)):(PAGES[h]||home);
-const u=me();$("#app").innerHTML=f();
+const u=me();$("#app").innerHTML=(S.err?'<div class="msg">Database error: '+esc(S.err)+"</div>":"")+f();
 $("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
 function $(s){return document.querySelector(s)}
 const go=(h,n)=>{note=n||"";if(location.hash.slice(1)===h)route();else location.hash=h;};
