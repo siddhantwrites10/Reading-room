@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Reading Room</title>
+<meta name="claude:search" content="The Reading Room is an independent literary community and editorial magazine. Readers browse original essays on philosophy, neuroscience, literature and science, discuss them, and keep reading lists and book reviews. Warm ivory and chocolate-brown editorial design; similar to a literary magazine or Substack publication.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Reading Room is an independent literary community and editorial magazine of essays on philosophy, neuroscience, literature and science.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6EE;--card:#fff;--ink:#3B271C;--mute:#7A6858;--line:#E2D6C2;--beige:#EDE3D2;--acc:#5A3A28;--onacc:#FAF6EE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1612;--card:#2A1F19;--ink:#F3EADB;--mute:#B8A790;--line:#443629;--beige:#33271E;--acc:#E3C9A5;--onacc:#1E1612;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1612;--card:#2A1F19;--ink:#F3EADB;--mute:#B8A790;--line:#443629;--beige:#33271E;--acc:#E3C9A5;--onacc:#1E1612;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)}h2{font-size:1.9rem}h3{font-size:1.35rem}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.brand{text-align:center;padding:26px 0 10px}.brand a{font:600 clamp(1.8rem,5vw,2.6rem) "Cormorant Garamond",Georgia,serif;text-decoration:none;letter-spacing:.02em}
+.brand small{display:block;color:var(--mute);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;gap:18px;overflow-x:auto;justify-content:center;padding:10px 0 14px;font-size:.88rem;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);padding-bottom:2px;border-bottom:1px solid transparent}nav a:hover,nav a.on{color:var(--ink);border-color:var(--acc)}
+@media(max-width:760px){nav{justify-content:flex-start}}
+main{padding:36px 0 60px;min-height:60vh}
+.kick{color:var(--mute);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.feat{grid-template-columns:1.6fr 1fr}@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:4px}
+.card.big{background:var(--beige);padding:32px}.card h3 a,.card h2 a{text-decoration:none}
+.meta{color:var(--mute);font-size:.82rem}
+.row{padding:18px 0;border-top:1px solid var(--line)}
+.btn,button{font:500 .9rem Inter,sans-serif;background:var(--acc);color:var(--onacc);border:0;padding:10px 18px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o,button.o{background:transparent;color:var(--ink);border:1px solid var(--line)}button.s{padding:5px 10px;font-size:.78rem}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;margin:4px 0 14px}
+label{font-size:.82rem;color:var(--mute)}form{max-width:520px}form.wide{max-width:760px}
+.pill{display:inline-block;border:1px solid var(--line);padding:3px 12px;border-radius:20px;font-size:.8rem;margin:0 6px 6px 0;text-decoration:none}.pill.on{background:var(--acc);color:var(--onacc)}
+.art p{font-size:1.1rem;font-family:Georgia,serif;line-height:1.8}.art{max-width:680px}
+.msg{padding:10px 14px;background:var(--beige);border-left:3px solid var(--acc);margin:0 0 16px;font-size:.9rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}footer a{margin:0 8px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.82rem;text-align:center}
+.sec{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);margin:44px 0 18px}.sec h2{margin:0}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><small>An independent literary community</small><a href="#home">The Reading Room</a></div><nav id="nav"></nav></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">© The Reading Room · Essays, ideas and the books behind them<br><a href="#about">About</a><a href="#contact">Contact</a><a href="#guidelines">Guidelines &amp; privacy</a></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
+<script>
+const OWNER_EMAIL="pardeshisiddhant30@gmail.com"; // the one address that receives the owner role
+const CATS=["Philosophy","Neuroscience","Literature","Science"];
+const ED="The Editor";
+const SEED=[];
+const BOOKS=[["b1","Meditations","Marcus Aurelius","Philosophy"],["b2","The Trouble with Being Born","E. M. Cioran","Philosophy"],["b3","Phantoms in the Brain","V. S. Ramachandran","Neuroscience"],["b4","The God Delusion","Richard Dawkins","Science"],["b5","Crime and Punishment","Fyodor Dostoevsky","Literature"],["b6","The Selfish Gene","Richard Dawkins","Science"]];
+const SB_URL="https://myraaawhcndgpiezamol.supabase.co",SB_KEY="sb_publishable_Q_jVFVX5G7ss6xnZ473HxA_fXpPkVcA";
+const db=supabase.createClient(SB_URL,SB_KEY);
+let S={users:[],me:null,arts:[],coms:[],revs:[],lists:{},msgs:[],hid:[]};
+const save=()=>{};
+async function load(){try{
+const {data:{session}}=await db.auth.getSession();S.me=session?session.user.id:null;
+const [p,a,c,r]=await Promise.all([db.from("profiles").select("*"),db.from("articles").select("*").order("published_at",{ascending:false}),db.from("comments").select("*").order("created_at"),db.from("reviews").select("*").order("created_at",{ascending:false})]);
+S.users=(p.data||[]).map(x=>({email:x.id,name:x.name||"Reader",role:x.role}));
+const nm=id=>(S.users.find(u=>u.email===id)||{name:"Reader"}).name,ow=S.users.find(u=>u.role==="owner");
+S.arts=(a.data||[]).map(x=>({id:String(x.id),t:x.title,c:x.category,x:x.excerpt,b:x.body,d:String(x.published_at).slice(0,10),by:ow?ow.name:"The Editor"}));
+S.coms=(c.data||[]).map(x=>({id:x.id,a:String(x.article_id),n:nm(x.user_id),u:x.user_id,t:x.body,d:x.created_at}));
+S.revs=(r.data||[]).map(x=>({id:x.id,b:x.book_id,s:x.rating,n:nm(x.user_id),u:x.user_id,t:x.body,d:x.created_at}));
+S.lists={};if(S.me){const l=await db.from("reading_list").select("book_id");S.lists[S.me]=(l.data||[]).map(x=>x.book_id)}
+}catch(e){console.error(e)}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const me=()=>S.users.find(u=>u.email===S.me);
+const owner=()=>{const u=me();return !!u&&u.role==="owner"};
+const arts=()=>SEED.concat(S.arts).filter(a=>!S.hid.includes(a.id)).sort((a,b)=>b.d.localeCompare(a.d));
+const mins=a=>Math.max(1,Math.round(a.b.split(/\s+/).length/200));
+const fd=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const sha=async s=>{try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(s)}};
+let note="",editId=null;
+const card=(a,big)=>`<div class="card${big?" big":""}"><div class="kick">${esc(a.c)}</div>${big?"<h1 style='font-size:2.4rem'>":"<h3>"}<a href="#article-${a.id}">${esc(a.t)}</a>${big?"</h1>":"</h3>"}<p>${esc(a.x)}</p><div class="meta">${esc(a.by||ED)} · ${fd(a.d)} · ${mins(a)} min read</div></div>`;
+const pills=cur=>`<div>${["Articles",...CATS].map(c=>`<a class="pill${c===cur?" on":""}" href="#${c.toLowerCase()}">${c==="Articles"?"All":c}</a>`).join("")}</div>`;
+const resHtml=cat=>{const t=(window.Q||"").toLowerCase();const l=arts().filter(a=>(!cat||a.c===cat)&&(!t||(a.t+a.x+a.b).toLowerCase().includes(t)));return l.map(a=>card(a)).join("")||"<p class='meta'>No articles found.</p>"};
+const list=(cat)=>{window.Q="";return`<div class="kick">${cat?"Section":"The archive"}</div><h1>${cat||"Articles"}</h1>${pills(cat||"Articles")}<input id="q" type="search" placeholder="Search essays…" data-cat="${cat||""}" style="max-width:360px;margin:16px 0 0"><div class="grid g2" id="res">${resHtml(cat)}</div>`};
+const home=()=>{const a=arts(),n=a.slice(0,3);if(!n.length)return`<div style="text-align:center;padding:60px 0"><h1>The Reading Room</h1><p class="meta">The first essays are coming soon.</p></div>`;return`<div style="text-align:center;max-width:680px;margin:0 auto 40px"><div class="kick">Essays · Ideas · Books</div><h1>Think slowly. Read widely.</h1><p class="meta" style="font-size:1rem">An editorial magazine and reading community for philosophy, neuroscience, literature and science.</p></div>
+<div class="kick">Featured</div><div class="grid feat" style="margin-top:8px">${card(n[0],1)}<div class="grid">${n.slice(1).map(x=>card(x)).join("")}</div></div>
+<div class="sec"><h2>Latest articles</h2><a href="#articles" class="meta">View all →</a></div>${a.slice(3,8).map(x=>`<div class="row"><span class="kick">${esc(x.c)}</span><h3 style="margin:2px 0"><a href="#article-${x.id}" style="text-decoration:none">${esc(x.t)}</a></h3><div class="meta">${fd(x.d)} · ${mins(x)} min read</div></div>`).join("")}
+<div class="sec"><h2>Editorial categories</h2></div><div class="grid g3">${CATS.map(c=>`<a class="card" href="#${c.toLowerCase()}" style="text-decoration:none"><h3>${c}</h3><span class="meta">${arts().filter(x=>x.c===c).length} articles</span></a>`).join("")}</div>
+<div class="sec"><h2>The editor</h2></div><div class="card big"><h3>Siddhant Pardeshi, Founding Editor</h3><p>A biotechnology student drawn to neuroscience and philosophy, writing and commissioning essays for readers who like their ideas unhurried.</p><a href="#about">About The Reading Room →</a></div>
+<div class="sec"><h2>From the Book Library</h2><a href="#library" class="meta">Browse books →</a></div><div class="grid g3">${BOOKS.slice(0,3).map(b=>`<div class="card"><div class="kick">${b[3]}</div><h3>${b[1]}</h3><span class="meta">${b[2]}</span></div>`).join("")}</div>`};
+const article=id=>{const a=arts().find(x=>x.id===id);if(!a)return home();const cs=S.coms.filter(c=>c.a===id);
+return`<div class="art"><div class="kick">${esc(a.c)}</div><h1>${esc(a.t)}</h1><div class="meta">${esc(a.by||ED)} · ${fd(a.d)} · ${mins(a)} min read</div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><p><em>${esc(a.x)}</em></p>${a.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+<div class="sec"><h2>Comments (${cs.length})</h2></div>${cs.map(c=>`<div class="row"><b>${esc(c.n)}</b> <span class="meta">${fd(c.d)}</span> ${c.u&&c.u===S.me?`<button class="o s" data-act="delcom" data-id="${c.id}">Delete</button>`:""}<br>${esc(c.t)}</div>`).join("")}
+${me()?`<form data-f="com" data-a="${id}" style="margin-top:16px"><label>Add a comment</label><textarea name="t" rows="3" required></textarea><button>Post comment</button></form>`:`<p class="meta" style="margin-top:16px"><a href="#signin">Sign in</a> to join the conversation.</p>`}<div class="sec"><h2>Keep reading</h2></div><div class="grid g2">${(arts().filter(x=>x.c===a.c&&x.id!==id).concat(arts().filter(x=>x.c!==a.c&&x.id!==id))).slice(0,2).map(x=>card(x)).join("")}</div>`};
+const library=()=>{const L=S.lists[S.me]||[];return`<div class="kick">Secondary shelf</div><h1>Book Library</h1><p class="meta">Discover books, save them to your reading list and share a review.</p>
+<div class="grid g3">${BOOKS.map(b=>{const r=S.revs.filter(x=>x.b===b[0]);return`<div class="card"><div class="kick">${b[3]}</div><h3>${b[1]}</h3><p class="meta">${b[2]} · ${r.length} review${r.length==1?"":"s"}</p><button class="${L.includes(b[0])?"":"o "}s" data-act="list" data-id="${b[0]}">${L.includes(b[0])?"✓ On my list":"+ Reading list"}</button></div>`}).join("")}</div>
+<div class="sec"><h2>Reviews</h2></div>${S.revs.map(r=>`<div class="row"><b>${esc(BOOKS.find(b=>b[0]===r.b)[1])}</b> · ${"★".repeat(r.s)}<br>${esc(r.t)}<div class="meta">${esc(r.n)} · ${fd(r.d)} ${r.u&&r.u===S.me?`<button class="o s" data-act="delrev" data-id="${r.id}">Delete</button>`:""}</div></div>`).join("")||"<p class='meta'>No reviews yet.</p>"}
+${me()?`<form data-f="rev" style="margin-top:20px"><h3>Write a review</h3><label>Book</label><select name="b">${BOOKS.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("")}</select><label>Rating</label><select name="s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Your review</label><textarea name="t" rows="4" required></textarea><button>Submit review</button></form>`:`<p class="meta"><a href="#signin">Sign in</a> to review books.</p>`}`};
+const community=()=>{const f=S.coms.map(c=>({d:c.d,h:`<b>${esc(c.n)}</b> commented on <a href="#article-${c.a}">${esc((arts().find(x=>x.id===c.a)||{t:"an article"}).t)}</a><br>${esc(c.t)}`})).concat(S.revs.map(r=>({d:r.d,h:`<b>${esc(r.n)}</b> reviewed ${esc(BOOKS.find(b=>b[0]===r.b)[1])} ${"★".repeat(r.s)}<br>${esc(r.t)}`}))).sort((a,b)=>b.d.localeCompare(a.d));
+const L=(S.lists[S.me]||[]).map(i=>BOOKS.find(b=>b[0]===i));
+return`<div class="kick">Readers</div><h1>Community</h1><p class="meta">${S.users.length} member${S.users.length==1?"":"s"} · ${S.coms.length} comments · ${S.revs.length} reviews</p><div class="grid g2"><div><h2>Recent conversation</h2>${f.map(x=>`<div class="row">${x.h}</div>`).join("")||"<p class='meta'>Be the first to join in.</p>"}</div><div class="card"><h3>My reading list</h3>${me()?(L.map(b=>`<div class="row">${b[1]}<br><span class="meta">${b[2]}</span></div>`).join("")||"<p class='meta'>Nothing saved yet. Visit the <a href='#library'>library</a>.</p>"):"<p class='meta'><a href='#signup'>Create an account</a> to keep a reading list.</p>"}</div></div>`};
+const about=()=>`<div class="art"><div class="kick">About</div><h1>A room for slow reading</h1><p>The Reading Room is an independent literary community and editorial magazine. Our priority is original essays on philosophy, neuroscience, literature and science. Books and reviews sit alongside them as a shared shelf.</p><p><b>How it works.</b> Editorial articles are published by the owner alone. Registered readers may comment, write book reviews and keep reading lists.</p><div class="card big"><h3>Siddhant Pardeshi, Founding Editor</h3><p style="font-family:Inter">Studies biotechnology, with a long-term interest in neuroscience research and in the philosophical questions that surround it.</p></div></div>`;
+const contact=()=>`<h1>Contact</h1><p class="meta">Pitches, corrections and hellos are welcome.</p>${note?`<div class="msg">${note}</div>`:""}<form data-f="msg"><label>Name</label><input name="n" required><label>Email</label><input name="e" type="email" required><label>Message</label><textarea name="t" rows="5" required></textarea><button>Compose email</button></form>`;
+const signin=()=>`<h1>Sign in</h1>${note?`<div class="msg">${note}</div>`:""}<form data-f="in"><label>Email</label><input name="e" type="email" required><label>Password</label><input name="p" type="password" required><button>Sign in</button> <a href="#signup" class="meta">Need an account?</a></form>`;
+const signup=()=>`<h1>Join the Reading Room</h1>${note?`<div class="msg">${note}</div>`:""}<form data-f="up"><label>Display name</label><input name="n" required><label>Email</label><input name="e" type="email" required><label>Password (6+ characters)</label><input name="p" type="password" minlength="6" required><button>Create account</button></form><p class="meta">Members can comment, review books and save reading lists.</p>`;
+const admin=()=>{if(!owner())return`<h1>Owner only</h1><p>This dashboard is available to the site owner. <a href="#signin">Sign in</a></p>`;
+const E=S.arts.find(x=>x.id===editId);return`<div class="kick">Owner dashboard</div><h1>Editorial desk</h1>${note?`<div class="msg">${note}</div>`:""}<p class="meta">${arts().length} articles · ${S.users.length} members · ${S.coms.length} comments · ${S.revs.length} reviews · ${S.msgs.length} messages</p>
+<form data-f="pub" class="wide"><h2>${E?"Edit article":"Publish an article"}</h2><label>Title</label><input name="t" required value="${E?esc(E.t):""}"><label>Section</label><select name="c">${CATS.map(c=>`<option${E&&E.c===c?" selected":""}>${c}</option>`).join("")}</select><label>Standfirst (one or two sentences)</label><textarea name="x" rows="2" required>${E?esc(E.x):""}</textarea><label>Body (blank line between paragraphs)</label><textarea name="b" rows="10" required>${E?esc(E.b):""}</textarea><button>${E?"Save changes":"Publish"}</button>${E?` <button type="button" class="o" data-act="canceledit">Cancel</button>`:""}</form>
+<div class="sec"><h2>All articles</h2></div>${arts().map(a=>`<div class="row">${esc(a.t)} <span class="meta">${a.by?"yours":"sample"}</span> ${a.by?`<button class="o s" data-act="editart" data-id="${a.id}">Edit</button> <button class="o s" data-act="delart" data-id="${a.id}">Delete</button>`:`<button class="o s" data-act="hide" data-id="${a.id}">Hide</button>`}</div>`).join("")}${S.hid.length?`<p><button class="o s" data-act="unhide">Restore ${S.hid.length} hidden sample article(s)</button></p>`:""}
+<div class="sec"><h2>Moderation</h2></div>${S.coms.map(c=>`<div class="row">${esc(c.n)}: ${esc(c.t)} <button class="o s" data-act="delcom" data-id="${c.id}">Remove</button></div>`).join("")}${S.revs.map(r=>`<div class="row">Review by ${esc(r.n)}: ${esc(r.t)} <button class="o s" data-act="delrev" data-id="${r.id}">Remove</button></div>`).join("")}
+<div class="sec"><h2>Messages</h2></div>${S.msgs.map(m=>`<div class="row"><b>${esc(m.n)}</b> (${esc(m.e)})<br>${esc(m.t)}</div>`).join("")||"<p class='meta'>None.</p>"}`};
+const guidelines=()=>`<div class="art"><div class="kick">Community</div><h1>Guidelines &amp; privacy</h1><p><b>Be generous.</b> Disagree with ideas, not people. Comments and reviews that harass, spam or deceive may be removed by the editor.</p><p><b>Original work.</b> Editorial articles are published by the editor. Reviews should be in your own words.</p><p><b>Your data.</b> We keep only what accounts need: a display name, an email address and what you write here. We do not sell it. To have your account and contributions removed, use the <a href="#contact">contact page</a>.</p></div>`;
+const PAGES={home,articles:()=>list(),philosophy:()=>list("Philosophy"),neuroscience:()=>list("Neuroscience"),literature:()=>list("Literature"),science:()=>list("Science"),library,community,about,contact,guidelines,signin,signup,admin};
+function route(){const h=location.hash.slice(1)||"home";const f=h.startsWith("article-")?()=>article(h.slice(8)):(PAGES[h]||home);
+const u=me();$("#app").innerHTML=f();
+$("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
+function $(s){return document.querySelector(s)}
+const go=(h,n)=>{note=n||"";if(location.hash.slice(1)===h)route();else location.hash=h;};
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+if(a==="out"){await db.auth.signOut();note="";await load();route();return}
+if(a==="canceledit"){editId=null;route();return}
+if(a==="editart"){editId=id;route();scrollTo(0,0);return}
+if(a==="list"){if(!S.me){go("signin","Sign in to build a reading list.");return}const L=S.lists[S.me]||[];if(L.includes(id))await db.from("reading_list").delete().eq("book_id",id).eq("user_id",S.me);else await db.from("reading_list").insert({book_id:id})}
+else if(a==="delart")await db.from("articles").delete().eq("id",id);
+else if(a==="delcom")await db.from("comments").delete().eq("id",id);
+else if(a==="delrev")await db.from("reviews").delete().eq("id",id);
+else return;
+await load();route()});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,v=Object.fromEntries(new FormData(f)),u=me();
+if(k==="up"){const r=await db.auth.signUp({email:v.e.trim(),password:v.p,options:{data:{name:v.n.trim()}}});if(r.error)return go("signup",r.error.message);if(!r.data.session)return go("signin","Account created. Check your email to confirm it, then sign in.");await load();go(owner()?"admin":"home")}
+else if(k==="in"){const r=await db.auth.signInWithPassword({email:v.e.trim(),password:v.p});if(r.error)return go("signin",r.error.message);await load();go(owner()?"admin":"home")}
+else if(k==="com"&&u){await db.from("comments").insert({article_id:+f.dataset.a,body:v.t.trim()});await load();route()}
+else if(k==="rev"&&u){await db.from("reviews").insert({book_id:v.b,rating:+v.s,body:v.t.trim()});await load();route()}
+else if(k==="pub"&&owner()){const row={title:v.t.trim(),category:v.c,excerpt:v.x.trim(),body:v.b.trim()};const r=editId?await db.from("articles").update(row).eq("id",editId):await db.from("articles").insert(row);if(r.error)return go("admin",r.error.message);const was=editId;editId=null;await load();go("admin",was?"Changes saved.":"Article published.")}
+else if(k==="msg"){location.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("The Reading Room: message from "+v.n)+"&body="+encodeURIComponent(v.t+"\n\n"+v.n+" <"+v.e+">");note="Your email app should open with the message ready to send.";route()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){window.Q=e.target.value;$("#res").innerHTML=resHtml(e.target.dataset.cat)}});
+$("#app").innerHTML='<p class="meta">Loading…</p>';load().then(route);
+</script></body></html>
