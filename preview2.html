@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Reading Room</title>
+<meta name="claude:search" content="The Reading Room is an independent literary community and editorial magazine. Readers browse original essays on philosophy, neuroscience, literature and science, discuss them, and keep reading lists and book reviews. Warm ivory and chocolate-brown editorial design; similar to a literary magazine or Substack publication.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Reading Room is an independent literary community and editorial magazine of essays on philosophy, neuroscience, literature and science.">
+<link rel="canonical" href="https://siddhantwrites10.github.io/Reading-room/">
+<meta property="og:site_name" content="The Reading Room"><meta property="og:type" content="website"><meta property="og:title" content="The Reading Room"><meta property="og:description" content="Essays on philosophy, neuroscience, literature and science, with a community of readers."><meta property="og:url" content="https://siddhantwrites10.github.io/Reading-room/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4E9D7;--card:#FBF5EA;--ink:#3B271C;--mute:#7A6858;--line:#DCCBB0;--beige:#EBDAC0;--acc:#5A3A28;--onacc:#FAF6EE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1612;--card:#2A1F19;--ink:#F3EADB;--mute:#B8A790;--line:#443629;--beige:#33271E;--acc:#E3C9A5;--onacc:#1E1612;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1E1612;--card:#2A1F19;--ink:#F3EADB;--mute:#B8A790;--line:#443629;--beige:#33271E;--acc:#E3C9A5;--onacc:#1E1612;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)}h2{font-size:1.9rem}h3{font-size:1.35rem}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+.brand{text-align:center;padding:26px 0 10px}.brand a{font:600 clamp(1.8rem,5vw,2.6rem) "Cormorant Garamond",Georgia,serif;text-decoration:none;letter-spacing:.02em}
+.brand small{display:block;color:var(--mute);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:10px 0 14px;font-size:.88rem}
+nav a{text-decoration:none;color:var(--mute);padding-bottom:2px;border-bottom:1px solid transparent}nav a:hover,nav a.on{color:var(--ink);border-color:var(--acc)}
+@media(max-width:760px){nav{font-size:.82rem;gap:4px 12px}}
+main{padding:36px 0 60px;min-height:60vh}
+.kick{color:var(--mute);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.grid{display:grid;gap:22px}.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.feat{grid-template-columns:1.6fr 1fr}@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:4px}
+.card.big{background:var(--beige);padding:32px}.card h3 a,.card h2 a{text-decoration:none}
+.meta{color:var(--mute);font-size:.82rem}
+.row{padding:18px 0;border-top:1px solid var(--line)}
+.btn,button{font:500 .9rem Inter,sans-serif;background:var(--acc);color:var(--onacc);border:0;padding:10px 18px;border-radius:3px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o,button.o{background:transparent;color:var(--ink);border:1px solid var(--line)}button.s{padding:5px 10px;font-size:.78rem}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;margin:4px 0 14px}
+label{font-size:.82rem;color:var(--mute)}form{max-width:520px}form.wide{max-width:760px}
+.pill{display:inline-block;border:1px solid var(--line);padding:3px 12px;border-radius:20px;font-size:.8rem;margin:0 6px 6px 0;text-decoration:none}.pill.on{background:var(--acc);color:var(--onacc)}
+.art p{font-size:1.1rem;font-family:Georgia,serif;line-height:1.8}.art{max-width:680px}
+.msg{padding:10px 14px;background:var(--beige);border-left:3px solid var(--acc);margin:0 0 16px;font-size:.9rem}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}footer a{margin:0 8px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:.82rem;text-align:center}
+.sec{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);margin:44px 0 18px}.sec h2{margin:0}
+
+/* ---- homepage redesign (matches reference) ---- */
+body{overflow-x:hidden}
+header{background:#2B1810;border-bottom:1px solid #5A4030}
+.hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#F7EEDD;font:600 1.65rem "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.logo svg{width:38px;height:29px;color:#E7D6BC}
+.hdr nav{padding:0;justify-content:flex-end;font-size:.84rem;gap:6px 15px}
+header nav a{color:#CDB99F}header nav a:hover,header nav a.on{color:#fff;border-color:#C9A06F}
+.sico{color:#E7D6BC;display:flex}.sico svg{width:20px;height:20px}
+.bleed{width:100vw;margin-left:calc(50% - 50vw)}
+.hero{position:relative;margin-top:-36px;background:#1E110A;color:#F3EADB;overflow:hidden;min-height:330px}
+.hero .img{position:absolute;right:0;top:0;bottom:0;width:62%;background:url(rr-hero.jpg) right center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1E110A 38%,rgba(30,17,10,.72) 56%,rgba(30,17,10,.05) 100%)}
+.hero .in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:62px 20px 64px}
+.hero h1{font-weight:500;font-size:clamp(2.3rem,6.2vw,3.9rem);margin:.25em 0 .3em;color:#F7EEDD}
+.hero p{max-width:500px;color:#DCCBB1;font-size:1.05rem}
+.kl{display:flex;align-items:center;gap:14px;color:#C9B59B;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}.kl:after{content:"";height:1px;width:60px;background:#6B5040}
+.ghost{display:inline-block;border:1px solid #D9C3A0;color:#F3EADB;padding:11px 20px;border-radius:2px;text-decoration:none;margin-top:10px}
+@media(max-width:760px){.hero .img{width:100%;opacity:.5}.hero:before{background:linear-gradient(90deg,#1E110A 22%,rgba(30,17,10,.55))}}
+.hd{display:flex;align-items:center;gap:16px;margin:40px 0 16px}
+.hd h2{margin:0;font-size:1.7rem;white-space:nowrap}.hd .rule{flex:1;height:1px;background:var(--line);min-width:20px}
+.hd .q2{font:italic .92rem/1.35 "Cormorant Garamond",Georgia,serif;color:var(--mute);text-align:right;max-width:260px}
+.hd .q2 span{font:normal .78rem Inter,sans-serif}
+@media(max-width:760px){.hd{flex-wrap:wrap}.hd .q2{text-align:left;max-width:none;order:3;width:100%}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{display:block;border-radius:4px;overflow:hidden;background:#26160E;color:#F3EADB;text-decoration:none}
+.tile .ti{height:125px;background:#3A2418 center/cover}
+.tile .tt{padding:13px 16px 16px;background:linear-gradient(#2A1810,#1E110A)}
+.tile h3{margin:0;color:#F7EEDD;font-size:1.5rem}.tile small{display:block;color:#CDB99F}.tile b{display:block;font-weight:500;font-size:.85rem;margin-top:8px}
+.fr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) minmax(0,1fr);border:1px solid var(--line);background:var(--beige);border-radius:4px;overflow:hidden}
+.fr .pic{background:#26160E center/cover;min-height:170px}
+.fr .txt{padding:24px 28px}.fr h2{margin:.15em 0 .3em;font-size:1.9rem}.fr h2 a{text-decoration:none}
+.fr .qq{padding:24px;border-left:1px solid #C7AE88;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:860px){.fr{grid-template-columns:1fr}.fr .pic{height:170px}.fr .qq{border-left:0;border-top:1px solid #C7AE88}}
+.q{font:italic 1.2rem/1.5 "Cormorant Garamond",Georgia,serif;margin:0}.qa{font:normal .8rem Inter,sans-serif;opacity:.75;margin-top:6px}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.rc a{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:3px;text-decoration:none;overflow:hidden}
+.rc .th{flex:0 0 96px;height:86px;background:#26160E center/cover}.rc .tx{padding:8px 10px 8px 0}.rc h3{margin:.2em 0 0;font-size:1.15rem}
+.band{position:relative;margin-top:44px;margin-bottom:-60px;background:#1E110A;color:#F3EADB;overflow:hidden}
+.band .img{position:absolute;left:0;top:0;bottom:0;width:48%;background:url(rr-library.jpg) left center/cover no-repeat}
+.band:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(30,17,10,.05),#1E110A 46%)}
+.band .in{position:relative;z-index:2;display:flex;gap:30px;align-items:center;flex-wrap:wrap;padding:46px 20px 46px 38%}
+.band h2{color:#F7EEDD;margin:0 0 .3em;font-size:2rem}.band p{margin:0 0 14px;color:#DCCBB1;max-width:420px}
+.band .qbox{border-left:1px solid #5A4030;padding-left:26px;max-width:340px}
+@media(max-width:860px){.band .img{width:100%;opacity:.35}.band .in{padding:40px 20px}.band .qbox{border-left:0;padding-left:0}}
+footer{background:#2B1810;color:#CDB99F;border-top:0;padding:0;margin:0;text-align:left}
+.fo{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;padding:24px 20px}
+.fo .logo{font-size:1.4rem}.fl a{margin:0 10px;font-size:.82rem;color:#E7D6BC;text-decoration:none}
+.fs a{color:#E7D6BC;margin:0 0 0 14px;display:inline-flex}.fs svg{width:22px;height:22px}
+.fb{border-top:1px solid #4A3224;font-size:.8rem}.fo2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px 20px}
+
+/* ---- variant 2: Garamond type + brown texture ---- */
+body{font-family:"EB Garamond",Georgia,serif;font-size:18px;line-height:1.6;background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAwLjM2ICAwIDAgMCAwIDAuMjMgIDAgMCAwIDAgMC4xMiAgMCAwIDAgMC4yMiAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+);background-attachment:scroll}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+nav,.meta,.q2,.fl a,.fo2,.rc .tx,.tile small,.tile b,.fr p,.hero p,.band p,.card p,form,label,input,select,textarea{font-family:"EB Garamond",Georgia,serif}
+nav{font-size:.98rem}.hdr nav{font-size:.98rem}
+button,.btn,.ghost{font-family:"EB Garamond",Georgia,serif;font-size:1.02rem;letter-spacing:.01em}
+.kick,.kl{font-family:Inter,system-ui,sans-serif;font-size:.68rem}
+.q,.q2{font-family:"Cormorant Garamond",Georgia,serif}.q{font-size:1.35rem}
+.logo{font-size:1.9rem}
+.hero h1{font-weight:400;letter-spacing:-.005em}
+.hd h2{font-weight:500;font-size:1.9rem}.tile h3{font-size:1.6rem}.fr h2{font-size:2.1rem}.rc h3{font-size:1.2rem;font-weight:600}
+header,footer{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAuNzIgIDAgMCAwIDAgMC41MiAgMCAwIDAgMCAwLjM0ICAwIDAgMCAwLjE2IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=)}
+.hero:after,.band:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAuNzIgIDAgMCAwIDAgMC41MiAgMCAwIDAgMCAwLjM0ICAwIDAgMCAwLjE2IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=);opacity:.9}
+.tile .tt{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC43JyBudW1PY3RhdmVzPSczJyBzdGl0Y2hUaWxlcz0nc3RpdGNoJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAuNzIgIDAgMCAwIDAgMC41MiAgMCAwIDAgMCAwLjM0ICAwIDAgMCAwLjE2IDAnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=),linear-gradient(#2A1810,#1E110A)}
+.fr,.rc a,.card{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMjAnIGhlaWdodD0nMjIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAwLjM2ICAwIDAgMCAwIDAuMjMgIDAgMCAwIDAgMC4xMiAgMCAwIDAgMC4yMiAwJy8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9JzEwMCUnIGhlaWdodD0nMTAwJScgZmlsdGVyPSd1cmwoI24pJy8+PC9zdmc+)}
+
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.pc{margin:0;background-color:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.pf{position:relative;height:220px;background:linear-gradient(160deg,#3A2418,#1E110A);display:flex;align-items:center;justify-content:center;color:#C9A06F;font:500 4.5rem "Cormorant Garamond",Georgia,serif}
+.pf i{position:absolute;inset:0;background-size:cover;background-position:center 20%;filter:sepia(.6) contrast(1.05)}
+.pc blockquote{margin:0;padding:16px 18px 6px;font:italic 1.3rem/1.4 "Cormorant Garamond",Georgia,serif}
+.pc figcaption{padding:0 18px 16px;font-size:.92rem;color:var(--mute);line-height:1.45}.pc figcaption b{color:var(--ink);font-weight:500}
+</style></head><body>
+<header><div class="wrap hdr"><a class="logo" href="#home"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 8C18 4 9 4 3 6v24c6-2 15-2 21 2 6-4 15-4 21-2V6c-6-2-15-2-21 2zM24 8v24"/></svg>The Reading Room.</a><nav id="nav"></nav><a class="sico" href="#articles" aria-label="Search articles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap fo"><a class="logo" href="#home"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M24 8C18 4 9 4 3 6v24c6-2 15-2 21 2 6-4 15-4 21-2V6c-6-2-15-2-21 2zM24 8v24"/></svg>The Reading Room.</a><div class="fl"><a href="#about">About</a><a href="#contact">Contact</a><a href="articles/">All articles</a><a href="#guidelines">Guidelines &amp; privacy</a></div><div class="fs"><a href="https://www.linkedin.com/in/siddhant-pardeshi-202100270" aria-label="LinkedIn" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.9-1.9 4 0 4.8 2.6 4.8 6V21h-4v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg></a><a id="fmail" href="#contact" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg></a></div></div><div class="fb"><div class="wrap fo2"><span>© 2026 The Reading Room. All rights reserved.</span><em>Read. Reflect. Understand.</em></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<script>
+const OWNER_EMAIL="pardeshisiddhant30@gmail.com"; // the one address that receives the owner role
+const CATS=["Philosophy","Neuroscience","Literature","Science"];
+const ED="The Editor";
+const SEED=[];
+const BOOKS=[["b1","Meditations","Marcus Aurelius","Philosophy"],["b2","The Trouble with Being Born","E. M. Cioran","Philosophy"],["b3","Phantoms in the Brain","V. S. Ramachandran","Neuroscience"],["b4","The God Delusion","Richard Dawkins","Science"],["b5","Crime and Punishment","Fyodor Dostoevsky","Literature"],["b6","The Selfish Gene","Richard Dawkins","Science"],["b7","Thinking, Fast and Slow","Daniel Kahneman","Science"],["b8","The Man Who Mistook His Wife for a Hat","Oliver Sacks","Neuroscience"],["b9","Letters to a Young Poet","Rainer Maria Rilke","Literature"],["b10","Beyond Good and Evil","Friedrich Nietzsche","Philosophy"],["b11","The Brothers Karamazov","Fyodor Dostoevsky","Literature"],["b12","Behave","Robert Sapolsky","Neuroscience"],["b13", "Nineteen Eighty-Four", "George Orwell", "Literature"],["b14", "Animal Farm", "George Orwell", "Literature"],["b15", "Pride and Prejudice", "Jane Austen", "Literature"],["b16", "Emma", "Jane Austen", "Literature"],["b17", "Jane Eyre", "Charlotte Brontë", "Literature"],["b18", "Wuthering Heights", "Emily Brontë", "Literature"],["b19", "Great Expectations", "Charles Dickens", "Literature"],["b20", "A Tale of Two Cities", "Charles Dickens", "Literature"],["b21", "Moby-Dick", "Herman Melville", "Literature"],["b22", "The Great Gatsby", "F. Scott Fitzgerald", "Literature"],["b23", "To Kill a Mockingbird", "Harper Lee", "Literature"],["b24", "The Catcher in the Rye", "J. D. Salinger", "Literature"],["b25", "One Hundred Years of Solitude", "Gabriel García Márquez", "Literature"],["b26", "Love in the Time of Cholera", "Gabriel García Márquez", "Literature"],["b27", "Don Quixote", "Miguel de Cervantes", "Literature"],["b28", "The Odyssey", "Homer", "Literature"],["b29", "The Iliad", "Homer", "Literature"],["b30", "Hamlet", "William Shakespeare", "Literature"],["b31", "Anna Karenina", "Leo Tolstoy", "Literature"],["b32", "War and Peace", "Leo Tolstoy", "Literature"],["b33", "The Idiot", "Fyodor Dostoevsky", "Literature"],["b34", "Notes from Underground", "Fyodor Dostoevsky", "Literature"],["b35", "The Trial", "Franz Kafka", "Literature"],["b36", "The Metamorphosis", "Franz Kafka", "Literature"],["b37", "The Stranger", "Albert Camus", "Literature"],["b38", "Ulysses", "James Joyce", "Literature"],["b39", "Mrs Dalloway", "Virginia Woolf", "Literature"],["b40", "To the Lighthouse", "Virginia Woolf", "Literature"],["b41", "Lolita", "Vladimir Nabokov", "Literature"],["b42", "Beloved", "Toni Morrison", "Literature"],["b43", "Things Fall Apart", "Chinua Achebe", "Literature"],["b44", "Midnight’s Children", "Salman Rushdie", "Literature"],["b45", "The God of Small Things", "Arundhati Roy", "Literature"],["b46", "Frankenstein", "Mary Shelley", "Literature"],["b47", "Dracula", "Bram Stoker", "Literature"],["b48", "The Picture of Dorian Gray", "Oscar Wilde", "Literature"],["b49", "Brave New World", "Aldous Huxley", "Literature"],["b50", "Fahrenheit 451", "Ray Bradbury", "Literature"],["b51", "Les Misérables", "Victor Hugo", "Literature"],["b52", "Madame Bovary", "Gustave Flaubert", "Literature"],["b53", "Republic", "Plato", "Philosophy"],["b54", "Symposium", "Plato", "Philosophy"],["b55", "Nicomachean Ethics", "Aristotle", "Philosophy"],["b56", "Critique of Pure Reason", "Immanuel Kant", "Philosophy"],["b57", "Thus Spoke Zarathustra", "Friedrich Nietzsche", "Philosophy"],["b58", "The Birth of Tragedy", "Friedrich Nietzsche", "Philosophy"],["b59", "Being and Nothingness", "Jean-Paul Sartre", "Philosophy"],["b60", "The Myth of Sisyphus", "Albert Camus", "Philosophy"],["b61", "Leviathan", "Thomas Hobbes", "Philosophy"],["b62", "The Social Contract", "Jean-Jacques Rousseau", "Philosophy"],["b63", "Discourse on Method", "René Descartes", "Philosophy"],["b64", "Ethics", "Baruch Spinoza", "Philosophy"],["b65", "Tractatus Logico-Philosophicus", "Ludwig Wittgenstein", "Philosophy"],["b66", "Philosophical Investigations", "Ludwig Wittgenstein", "Philosophy"],["b67", "The World as Will and Representation", "Arthur Schopenhauer", "Philosophy"],["b68", "Fear and Trembling", "Søren Kierkegaard", "Philosophy"],["b69", "Being and Time", "Martin Heidegger", "Philosophy"],["b70", "Phenomenology of Spirit", "G. W. F. Hegel", "Philosophy"],["b71", "An Enquiry Concerning Human Understanding", "David Hume", "Philosophy"],["b72", "On Liberty", "John Stuart Mill", "Philosophy"],["b73", "The Prince", "Niccolò Machiavelli", "Philosophy"],["b74", "Tao Te Ching", "Laozi", "Philosophy"],["b75", "Letters from a Stoic", "Seneca", "Philosophy"],["b76", "Enchiridion", "Epictetus", "Philosophy"],["b77", "Man’s Search for Meaning", "Viktor Frankl", "Philosophy"],["b78", "The Second Sex", "Simone de Beauvoir", "Philosophy"],["b79", "A Theory of Justice", "John Rawls", "Philosophy"],["b80", "Utilitarianism", "John Stuart Mill", "Philosophy"],["b81", "The Brain That Changes Itself", "Norman Doidge", "Neuroscience"],["b82", "Incognito", "David Eagleman", "Neuroscience"],["b83", "Descartes’ Error", "Antonio Damasio", "Neuroscience"],["b84", "The Tell-Tale Brain", "V. S. Ramachandran", "Neuroscience"],["b85", "Why We Sleep", "Matthew Walker", "Neuroscience"],["b86", "In Search of Memory", "Eric Kandel", "Neuroscience"],["b87", "The Emotional Brain", "Joseph LeDoux", "Neuroscience"],["b88", "Consciousness Explained", "Daniel Dennett", "Neuroscience"],["b89", "Musicophilia", "Oliver Sacks", "Neuroscience"],["b90", "Awakenings", "Oliver Sacks", "Neuroscience"],["b91", "Being You", "Anil Seth", "Neuroscience"],["b92", "A Thousand Brains", "Jeff Hawkins", "Neuroscience"],["b93", "The Idea of the Brain", "Matthew Cobb", "Neuroscience"],["b94", "My Stroke of Insight", "Jill Bolte Taylor", "Neuroscience"],["b95", "A Brief History of Time", "Stephen Hawking", "Science"],["b96", "Cosmos", "Carl Sagan", "Science"],["b97", "On the Origin of Species", "Charles Darwin", "Science"],["b98", "The Double Helix", "James D. Watson", "Science"],["b99", "Silent Spring", "Rachel Carson", "Science"],["b100", "Sapiens", "Yuval Noah Harari", "Science"],["b101", "Guns, Germs, and Steel", "Jared Diamond", "Science"],["b102", "The Immortal Life of Henrietta Lacks", "Rebecca Skloot", "Science"],["b103", "The Structure of Scientific Revolutions", "Thomas S. Kuhn", "Science"],["b104", "Surely You’re Joking, Mr. Feynman!", "Richard P. Feynman", "Science"],["b105", "The Elegant Universe", "Brian Greene", "Science"],["b106", "The Gene", "Siddhartha Mukherjee", "Science"],["b107", "What Is Life?", "Erwin Schrödinger", "Science"],["b108", "The Demon-Haunted World", "Carl Sagan", "Science"],["b109", "Astrophysics for People in a Hurry", "Neil deGrasse Tyson", "Science"],["b110", "Seven Brief Lessons on Physics", "Carlo Rovelli", "Science"],["b111", "The Blind Watchmaker", "Richard Dawkins", "Science"],["b112", "The Sixth Extinction", "Elizabeth Kolbert", "Science"]];
+const SB_URL="https://myraaawhcndgpiezamol.supabase.co",SB_KEY="sb_publishable_Q_jVFVX5G7ss6xnZ473HxA_fXpPkVcA";
+if(typeof supabase==="undefined"){document.getElementById("app").innerHTML="<p>The site could not load its database library. Please reload, or try again shortly.</p>";throw new Error("supabase library missing")}
+const db=supabase.createClient(SB_URL,SB_KEY);
+let S={users:[],me:null,arts:[],coms:[],revs:[],lists:{},msgs:[],hid:[]};
+const save=()=>{};
+async function load(){S.err="";try{
+const {data:{session}}=await db.auth.getSession();S.me=session?session.user.id:null;
+const [p,a,c,r]=await Promise.all([db.from("profiles").select("*"),db.from("articles").select("*").order("published_at",{ascending:false}),db.from("comments").select("*").order("created_at"),db.from("reviews").select("*").order("created_at",{ascending:false})]);
+S.err=[p,a,c,r].map(x=>x.error&&x.error.message).filter(Boolean)[0]||"";
+S.users=(p.data||[]).map(x=>({email:x.id,name:x.name||"Reader",role:x.role}));
+const nm=id=>(S.users.find(u=>u.email===id)||{name:"Reader"}).name,ow=S.users.find(u=>u.role==="owner");
+S.arts=(a.data||[]).map(x=>({id:String(x.id),t:x.title,c:x.category,x:x.excerpt,b:x.body,d:String(x.published_at).slice(0,10),by:ow?ow.name:"The Editor"}));
+S.coms=(c.data||[]).map(x=>({id:x.id,a:String(x.article_id),n:nm(x.user_id),u:x.user_id,t:x.body,d:x.created_at}));
+S.revs=(r.data||[]).map(x=>({id:x.id,b:x.book_id,s:x.rating,n:nm(x.user_id),u:x.user_id,t:x.body,d:x.created_at}));
+S.lists={};if(S.me){const l=await db.from("reading_list").select("book_id");S.lists[S.me]=(l.data||[]).map(x=>x.book_id)}
+}catch(e){S.err=String(e)}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const me=()=>S.users.find(u=>u.email===S.me);
+const owner=()=>{const u=me();return !!u&&u.role==="owner"};
+const arts=()=>SEED.concat(S.arts).filter(a=>!S.hid.includes(a.id)).sort((a,b)=>b.d.localeCompare(a.d));
+const mins=a=>Math.max(1,Math.round(a.b.split(/\s+/).length/200));
+const fd=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+const sha=async s=>{try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(s)}};
+let note="",editId=null;
+const card=(a,big)=>`<div class="card${big?" big":""}"><div class="kick">${esc(a.c)}</div>${big?"<h1 style='font-size:2.4rem'>":"<h3>"}<a href="#article-${a.id}">${esc(a.t)}</a>${big?"</h1>":"</h3>"}<p>${esc(a.x)}</p><div class="meta">${esc(a.by||ED)} · ${fd(a.d)} · ${mins(a)} min read</div></div>`;
+const pills=cur=>`<div>${["Articles",...CATS].map(c=>`<a class="pill${c===cur?" on":""}" href="#${c.toLowerCase()}">${c==="Articles"?"All":c}</a>`).join("")}</div>`;
+const resHtml=cat=>{const t=(window.Q||"").toLowerCase();const l=arts().filter(a=>(!cat||a.c===cat)&&(!t||(a.t+a.x+a.b).toLowerCase().includes(t)));return l.map(a=>card(a)).join("")||"<p class='meta'>No articles found.</p>"};
+const list=(cat)=>{window.Q="";return`<div class="kick">${cat?"Section":"The archive"}</div><h1>${cat||"Articles"}</h1>${pills(cat||"Articles")}<input id="q" type="search" placeholder="Search essays…" data-cat="${cat||""}" style="max-width:360px;margin:16px 0 0"><div class="grid g2" id="res">${resHtml(cat)}</div>`};
+const PH=[["socrates","Socrates","c. 470–399 BCE","The unexamined life is not worth living.","Plato, Apology"],
+["plato","Plato","c. 428–348 BCE","Wonder is the feeling of a philosopher, and philosophy begins in wonder.","Theaetetus, trans. Jowett"],
+["aristotle","Aristotle","384–322 BCE","All men by nature desire to know.","Metaphysics"],
+["descartes","René Descartes","1596–1650","I think, therefore I am.","Principles of Philosophy"],
+["kant","Immanuel Kant","1724–1804","Have courage to use your own understanding.","What Is Enlightenment?"],
+["nietzsche","Friedrich Nietzsche","1844–1900","Without music, life would be a mistake.","Twilight of the Idols"]];
+const IMG={Neuroscience:"rr-neuroscience.jpg",Science:"rr-science.jpg",Philosophy:"rr-philosophy.jpg",Literature:"rr-literature.jpg"};
+const QT={Neuroscience:["Every man can, if he so desires, become the sculptor of his own brain.","Santiago Ramón y Cajal"],Science:["The important thing is not to stop questioning. Curiosity has its own reason for existing.","Albert Einstein, LIFE magazine, 1955"],Philosophy:["I think, therefore I am.","René Descartes, Principles of Philosophy"],Literature:["Reading maketh a full man; conference a ready man; and writing an exact man.","Francis Bacon, Of Studies"],soc:["The unexamined life is not worth living.","Socrates, in Plato’s Apology"],lib:["Some books are to be tasted, others to be swallowed, and some few to be chewed and digested.","Francis Bacon, Of Studies"]};
+const qb=k=>`<p class="q">“${QT[k][0]}”</p><div class="qa">— ${QT[k][1]}</div>`;
+const home=()=>{const a=arts(),f=a[0],rec=a.slice(1,5),ct=c=>a.filter(x=>x.c===c).length;
+const TL=[["Neuroscience","Understanding the brain."],["Science","Discoveries and ideas."],["Philosophy","Questions that endure."],["Literature","Stories that live on."]];
+return`<section class="hero bleed"><div class="img"></div><div class="in"><div class="kl">An independent journal</div><h1>Ideas worth exploring.<br>Thoughts worth keeping.</h1><p>Exploring neuroscience, science, philosophy and literature through curiosity, research and reflection.</p><a class="ghost" href="#articles">Explore Articles →</a></div></section>
+<div class="hd"><h2>Explore Our Journal</h2><span class="rule"></span><div class="q2">“${QT.soc[0]}”<br><span>— ${QT.soc[1]}</span></div></div>
+<div class="tiles">${TL.map(t=>`<a class="tile" href="#${t[0].toLowerCase()}"><div class="ti" style="background-image:url(${IMG[t[0]]})"></div><div class="tt"><h3>${t[0]}</h3><small>${t[1]}</small><small>${ct(t[0])} article${ct(t[0])==1?"":"s"}</small><b>Explore →</b></div></a>`).join("")}</div>
+${f?`<div class="hd"><h2>Featured Reading</h2><span class="rule"></span></div><div class="fr"><div class="pic" style="background-image:url(${f.c==="Neuroscience"?"rr-neuron.jpg":IMG[f.c]||"rr-neuron.jpg"})"></div><div class="txt"><div class="kl" style="color:var(--mute)">Featured reading · ${esc(f.c)} · ${mins(f)} min</div><h2><a href="#article-${f.id}">${esc(f.t)}</a></h2><p>${esc(f.x)}</p><a href="#article-${f.id}"><b>Read Article →</b></a></div><div class="qq">${qb(QT[f.c]?f.c:"soc")}</div></div>
+<div class="hd"><h2>Recently Published</h2><span class="rule"></span><a href="#articles" class="meta">View All Articles →</a></div>
+<div class="rc">${rec.map(x=>`<a href="#article-${x.id}"><div class="th" style="background-image:url(${IMG[x.c]||"rr-neuron.jpg"})"></div><div class="tx"><span class="kick" style="margin:0">${esc(x.c)} · ${mins(x)} min read</span><h3>${esc(x.t)}</h3></div></a>`).join("")||"<p class='meta'>More essays are on the way.</p>"}</div>`:`<p class="meta" style="margin-top:30px">The first essays are coming soon.</p>`}
+<div class="hd"><h2>Voices of Philosophy</h2><span class="rule"></span></div><div class="pg">${PH.map(p=>`<figure class="pc"><div class="pf"><span>${p[1].split(" ").pop()[0]}</span><i style="background-image:url(rr-${p[0]}.jpg)"></i></div><blockquote>“${p[3]}”</blockquote><figcaption><b>${p[1]}</b> · ${p[2]}<br>${p[4]}</figcaption></figure>`).join("")}</div>
+<div class="hd"><h2>The Editor</h2><span class="rule"></span></div><div class="card big"><h3>Siddhant Pardeshi, Founding Editor</h3><p>Writes on neuroscience, philosophy and the questions between them. <a href="#about">About The Reading Room →</a></p></div>
+<section class="band bleed"><div class="img"></div><div class="in"><div><h2>The Book Library</h2><p>A curated collection of books across science, philosophy and literature.</p><a class="ghost" href="#library">Explore the Library →</a></div><div class="qbox">${qb("lib")}</div></div></section>`};
+const article=id=>{const a=arts().find(x=>x.id===id);if(!a)return home();const cs=S.coms.filter(c=>c.a===id);
+return`<div class="art"><div class="kick">${esc(a.c)}</div><h1>${esc(a.t)}</h1><div class="meta">${esc(a.by||ED)} · ${fd(a.d)} · ${mins(a)} min read</div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><p><em>${esc(a.x)}</em></p>${a.b.split("\n\n").map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+<div class="sec"><h2>Comments (${cs.length})</h2></div>${cs.map(c=>`<div class="row"><b>${esc(c.n)}</b> <span class="meta">${fd(c.d)}</span> ${c.u&&c.u===S.me?`<button class="o s" data-act="delcom" data-id="${c.id}">Delete</button>`:""}<br>${esc(c.t)}</div>`).join("")}
+${me()?`<form data-f="com" data-a="${id}" style="margin-top:16px"><label>Add a comment</label><textarea name="t" rows="3" required></textarea><button>Post comment</button></form>`:`<p class="meta" style="margin-top:16px"><a href="#signin">Sign in</a> to join the conversation.</p>`}<div class="sec"><h2>Keep reading</h2></div><div class="grid g2">${(arts().filter(x=>x.c===a.c&&x.id!==id).concat(arts().filter(x=>x.c!==a.c&&x.id!==id))).slice(0,2).map(x=>card(x)).join("")}</div>`};
+const shelf=()=>{const L=S.lists[S.me]||[],q=(window.LQ||"").toLowerCase();const l=BOOKS.filter(b=>(!window.LC||b[3]===window.LC)&&(!q||(b[1]+" "+b[2]).toLowerCase().includes(q)));return l.map(b=>{const r=S.revs.filter(x=>x.b===b[0]);return`<div class="card"><div class="kick">${b[3]}</div><h3>${esc(b[1])}</h3><p class="meta">${esc(b[2])} · ${r.length} review${r.length==1?"":"s"}</p><button class="${L.includes(b[0])?"":"o "}s" data-act="list" data-id="${b[0]}">${L.includes(b[0])?"✓ On my list":"+ Reading list"}</button></div>`}).join("")||"<p class='meta'>No books found.</p>"};
+const library=()=>{const L=S.lists[S.me]||[];return`<div class="kick">Secondary shelf</div><h1>Book Library</h1><p class="meta">Discover books, save them to your reading list and share a review.</p><div>${["All",...CATS].map(c=>`<a class="pill${(window.LC||"All")===c?" on":""}" href="#library" data-act="libcat" data-id="${c}">${c}</a>`).join("")}</div><input id="lq" type="search" placeholder="Search books or authors…" value="${esc(window.LQ||"")}" style="max-width:360px;margin:12px 0">
+<div class="grid g3" id="shelf">${shelf()}</div>
+<div class="sec"><h2>Reviews</h2></div>${S.revs.map(r=>`<div class="row"><b>${esc((BOOKS.find(b=>b[0]===r.b)||[0,"a book"])[1])}</b> · ${"★".repeat(r.s)}<br>${esc(r.t)}<div class="meta">${esc(r.n)} · ${fd(r.d)} ${r.u&&r.u===S.me?`<button class="o s" data-act="delrev" data-id="${r.id}">Delete</button>`:""}</div></div>`).join("")||"<p class='meta'>No reviews yet.</p>"}
+${me()?`<form data-f="rev" style="margin-top:20px"><h3>Write a review</h3><label>Book</label><select name="b">${BOOKS.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join("")}</select><label>Rating</label><select name="s"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Your review</label><textarea name="t" rows="4" required></textarea><button>Submit review</button></form>`:`<p class="meta"><a href="#signin">Sign in</a> to review books.</p>`}`};
+const community=()=>{const f=S.coms.map(c=>({d:c.d,h:`<b>${esc(c.n)}</b> commented on <a href="#article-${c.a}">${esc((arts().find(x=>x.id===c.a)||{t:"an article"}).t)}</a><br>${esc(c.t)}`})).concat(S.revs.map(r=>({d:r.d,h:`<b>${esc(r.n)}</b> reviewed ${esc((BOOKS.find(b=>b[0]===r.b)||[0,"a book"])[1])} ${"★".repeat(r.s)}<br>${esc(r.t)}`}))).sort((a,b)=>b.d.localeCompare(a.d));
+const L=(S.lists[S.me]||[]).map(i=>BOOKS.find(b=>b[0]===i));
+return`<div class="kick">Readers</div><h1>Community</h1><p class="meta">${S.users.length} member${S.users.length==1?"":"s"} · ${S.coms.length} comments · ${S.revs.length} reviews</p><div class="grid g2"><div><h2>Recent conversation</h2>${f.map(x=>`<div class="row">${x.h}</div>`).join("")||"<p class='meta'>Be the first to join in.</p>"}</div><div class="card"><h3>My reading list</h3>${me()?(L.map(b=>`<div class="row">${b[1]}<br><span class="meta">${b[2]}</span></div>`).join("")||"<p class='meta'>Nothing saved yet. Visit the <a href='#library'>library</a>.</p>"):"<p class='meta'><a href='#signup'>Create an account</a> to keep a reading list.</p>"}</div></div>`};
+const about=()=>`<div class="art"><div class="kick">About</div><h1>A room for slow reading</h1><p>The Reading Room is an independent literary community and editorial magazine. Its priority is original essays on philosophy, neuroscience, literature and science, written to be read slowly and argued with.</p><h3>What you will find here</h3><p>New essays from the editor, grouped into four sections. Alongside them sits a shared shelf of books, where readers can save titles to a reading list and write reviews.</p><h3>Taking part</h3><p>Anyone can read. Create a free account to comment on essays, review books and keep a reading list. Editorial articles are published by the editor alone.</p><div class="card big"><h3>Siddhant Pardeshi, Founding Editor</h3><p style="font-family:Inter">Studies biotechnology, with a long-term interest in neuroscience research and in the philosophical questions that surround it. He writes and edits The Reading Room.</p></div><p>Questions or corrections? <a href="#contact">Get in touch</a>.</p></div>`;
+const contact=()=>`<h1>Contact</h1><p class="meta">Pitches, corrections and hellos are welcome.</p>${note?`<div class="msg">${note}</div>`:""}<form data-f="msg"><label>Name</label><input name="n" required><label>Email</label><input name="e" type="email" required><label>Message</label><textarea name="t" rows="5" required></textarea><button>Compose email</button></form>`;
+const signin=()=>`<h1>Sign in</h1>${note?`<div class="msg">${note}</div>`:""}<form data-f="in"><label>Email</label><input name="e" type="email" required><label>Password</label><input name="p" type="password" required><button>Sign in</button> <a href="#signup" class="meta">Need an account?</a></form>`;
+const signup=()=>`<h1>Join the Reading Room</h1>${note?`<div class="msg">${note}</div>`:""}<form data-f="up"><label>Display name</label><input name="n" required><label>Email</label><input name="e" type="email" required><label>Password (6+ characters)</label><input name="p" type="password" minlength="6" required><button>Create account</button></form><p class="meta">Members can comment, review books and save reading lists.</p>`;
+const admin=()=>{if(!owner())return`<h1>Owner only</h1><p>This dashboard is available to the site owner. <a href="#signin">Sign in</a></p>`;
+const E=S.arts.find(x=>x.id===editId);return`<div class="kick">Owner dashboard</div><h1>Editorial desk</h1>${note?`<div class="msg">${note}</div>`:""}<p class="meta">${arts().length} articles · ${S.users.length} members · ${S.coms.length} comments · ${S.revs.length} reviews · ${S.msgs.length} messages</p>
+<form data-f="pub" class="wide"><h2>${E?"Edit article":"Publish an article"}</h2><label>Title</label><input name="t" required value="${E?esc(E.t):""}"><label>Section</label><select name="c">${CATS.map(c=>`<option${E&&E.c===c?" selected":""}>${c}</option>`).join("")}</select><label>Standfirst (one or two sentences)</label><textarea name="x" rows="2" required>${E?esc(E.x):""}</textarea><label>Body (blank line between paragraphs)</label><textarea name="b" rows="10" required>${E?esc(E.b):""}</textarea><button>${E?"Save changes":"Publish"}</button>${E?` <button type="button" class="o" data-act="canceledit">Cancel</button>`:""}</form>
+<div class="sec"><h2>All articles</h2></div>${arts().map(a=>`<div class="row">${esc(a.t)} <span class="meta">${a.by?"yours":"sample"}</span> ${a.by?`<button class="o s" data-act="editart" data-id="${a.id}">Edit</button> <button class="o s" data-act="delart" data-id="${a.id}">Delete</button>`:`<button class="o s" data-act="hide" data-id="${a.id}">Hide</button>`}</div>`).join("")}${S.hid.length?`<p><button class="o s" data-act="unhide">Restore ${S.hid.length} hidden sample article(s)</button></p>`:""}
+<div class="sec"><h2>Moderation</h2></div>${S.coms.map(c=>`<div class="row">${esc(c.n)}: ${esc(c.t)} <button class="o s" data-act="delcom" data-id="${c.id}">Remove</button></div>`).join("")}${S.revs.map(r=>`<div class="row">Review by ${esc(r.n)}: ${esc(r.t)} <button class="o s" data-act="delrev" data-id="${r.id}">Remove</button></div>`).join("")}
+<div class="sec"><h2>Messages</h2></div>${S.msgs.map(m=>`<div class="row"><b>${esc(m.n)}</b> (${esc(m.e)})<br>${esc(m.t)}</div>`).join("")||"<p class='meta'>None.</p>"}`};
+const guidelines=()=>`<div class="art"><div class="kick">Community</div><h1>Guidelines &amp; privacy</h1><p><b>Be generous.</b> Disagree with ideas, not people. Comments and reviews that harass, spam or deceive may be removed by the editor.</p><p><b>Original work.</b> Editorial articles are published by the editor. Reviews should be in your own words.</p><p><b>Your data.</b> We keep only what accounts need: a display name, an email address and what you write here. We do not sell it. To have your account and contributions removed, use the <a href="#contact">contact page</a>.</p></div>`;
+const PAGES={home,articles:()=>list(),philosophy:()=>list("Philosophy"),neuroscience:()=>list("Neuroscience"),literature:()=>list("Literature"),science:()=>list("Science"),library,community,about,contact,guidelines,signin,signup,admin};
+function route(){const h=location.hash.slice(1)||"home";const f=h.startsWith("article-")?()=>article(h.slice(8)):(PAGES[h]||home);
+const u=me();$("#app").innerHTML=(S.err?'<div class="msg">Database error: '+esc(S.err)+"</div>":"")+f();
+$("#nav").innerHTML=["Home","Articles","Philosophy","Neuroscience","Literature","Science","Library","Community","About","Contact"].map(n=>`<a href="#${n.toLowerCase()}" class="${h===n.toLowerCase()?"on":""}">${n==="Library"?"Book Library":n}</a>`).join("")+(owner()?`<a href="#admin" class="${h==="admin"?"on":""}">Dashboard</a>`:"")+(u?`<a href="#home" data-act="out">Sign out (${esc(u.name)})</a>`:`<a href="#signin">Sign In</a><a href="#signup">Sign Up</a>`);}
+function $(s){return document.querySelector(s)}
+const go=(h,n)=>{note=n||"";if(location.hash.slice(1)===h)route();else location.hash=h;};
+addEventListener("hashchange",()=>{route();scrollTo(0,0)});
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act,id=t.dataset.id;
+if(a==="out"){await db.auth.signOut();note="";await load();route();return}
+if(a==="libcat"){window.LC=id==="All"?"":id;route();return}
+if(a==="canceledit"){editId=null;route();return}
+if(a==="editart"){editId=id;route();scrollTo(0,0);return}
+if(a==="list"){if(!S.me){go("signin","Sign in to build a reading list.");return}const L=S.lists[S.me]||[];if(L.includes(id))await db.from("reading_list").delete().eq("book_id",id).eq("user_id",S.me);else await db.from("reading_list").insert({book_id:id})}
+else if(a==="delart")await db.from("articles").delete().eq("id",id);
+else if(a==="delcom")await db.from("comments").delete().eq("id",id);
+else if(a==="delrev")await db.from("reviews").delete().eq("id",id);
+else return;
+await load();route()});
+document.addEventListener("submit",async e=>{e.preventDefault();const f=e.target,k=f.dataset.f,v=Object.fromEntries(new FormData(f)),u=me();
+if(k==="up"){const r=await db.auth.signUp({email:v.e.trim(),password:v.p,options:{data:{name:v.n.trim()}}});if(r.error)return go("signup",r.error.message);if(!r.data.session)return go("signin","Account created. Check your email to confirm it, then sign in.");await load();go(owner()?"admin":"home")}
+else if(k==="in"){const r=await db.auth.signInWithPassword({email:v.e.trim(),password:v.p});if(r.error)return go("signin",r.error.message);await load();if(!me())return go("signin","Signed in, but the site could not read your profile. Profiles loaded: "+S.users.length+". Signed in: "+(S.me?"yes":"no")+".");go(owner()?"admin":"home")}
+else if(k==="com"&&u){await db.from("comments").insert({article_id:+f.dataset.a,body:v.t.trim()});await load();route()}
+else if(k==="rev"&&u){await db.from("reviews").insert({book_id:v.b,rating:+v.s,body:v.t.trim()});await load();route()}
+else if(k==="pub"&&owner()){const row={title:v.t.trim(),category:v.c,excerpt:v.x.trim(),body:v.b.trim()};const r=editId?await db.from("articles").update(row).eq("id",editId):await db.from("articles").insert(row);if(r.error)return go("admin",r.error.message);const was=editId;editId=null;await load();go("admin",was?"Changes saved.":"Article published.")}
+else if(k==="msg"){location.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("The Reading Room: message from "+v.n)+"&body="+encodeURIComponent(v.t+"\n\n"+v.n+" <"+v.e+">");note="Your email app should open with the message ready to send.";route()}});
+document.addEventListener("input",e=>{if(e.target.id==="q"){window.Q=e.target.value;$("#res").innerHTML=resHtml(e.target.dataset.cat)}if(e.target.id==="lq"){window.LQ=e.target.value;$("#shelf").innerHTML=shelf()}});
+document.getElementById("fmail").href="mailto:"+OWNER_EMAIL;
+$("#app").innerHTML='<p class="meta">Loading…</p>';load().then(route);
+</script></body></html>
